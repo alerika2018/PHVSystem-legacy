@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.28803.352
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PHVManagement", "PHVManagement\PHVManagement.csproj", "{01034A47-553C-4754-81D8-9DAE65EF22C5}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{3E3B7123-4B06-463A-A28B-3970E9AFAB13}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Miles", "Miles\Miles.csproj", "{8A8A336F-2527-4DA7-836C-962699CC396A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{01034A47-553C-4754-81D8-9DAE65EF22C5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{01034A47-553C-4754-81D8-9DAE65EF22C5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{01034A47-553C-4754-81D8-9DAE65EF22C5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{01034A47-553C-4754-81D8-9DAE65EF22C5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8A8A336F-2527-4DA7-836C-962699CC396A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8A8A336F-2527-4DA7-836C-962699CC396A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8A8A336F-2527-4DA7-836C-962699CC396A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8A8A336F-2527-4DA7-836C-962699CC396A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6429E8D6-3E46-4E06-89BB-4AEFA68492CD}
+	EndGlobalSection
+EndGlobal

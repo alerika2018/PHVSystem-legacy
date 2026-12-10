@@ -1,0 +1,20 @@
+﻿body {
+}
+
+.colorhead {
+    
+    height: 10px;
+}
+.alto{
+    height: 10px;
+}
+.spaceBlank{
+    height:100px;
+}
+
+.label {
+    font-family: Arial, Cambria, Cochin, Georgia, Times, Times New Roman, serif;
+    font-size: 12px;
+    color: cornflowerblue;
+}
+

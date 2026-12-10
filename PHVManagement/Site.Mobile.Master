@@ -1,0 +1,383 @@
+<%--<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Mobile.master.cs" Inherits="PHVManagement.Site_Mobile" %>
+<%@ Register Src="~/ViewSwitcher.ascx" TagPrefix="friendlyUrls" TagName="ViewSwitcher" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+    <asp:ContentPlaceHolder runat="server" ID="HeadContent" />
+</head>
+<body>
+    <form id="form1" runat="server">
+    <div>
+        <h1>Mobile Master Page</h1>
+        <asp:ContentPlaceHolder runat="server" ID="FeaturedContent" />
+        <section class="content-wrapper main-content clear-fix">
+            <asp:ContentPlaceHolder runat="server" ID="MainContent" />
+        </section>
+        <friendlyUrls:ViewSwitcher runat="server" />
+    </div>
+    </form>
+</body>
+</html>--%>
+
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Mobile.master.cs" Inherits="PHVManagement.Site_Mobile" %>
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <title><%: Page.Title %> - PHV System -</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    
+    <%-- Este script es para mandar el mensaje de expiracion de session --%>
+<script type="text/javascript">
+    function SessionExpireAlert(timeout) {
+        var seconds = timeout / 1000;
+        //document.getElementsByName("secondsIdle").innerHTML = seconds;
+        var secondsCount = 60;
+        document.getElementsByName("secondsIdle").innerHTML = secondsCount;
+        document.getElementsByName("seconds").innerHTML = seconds;
+
+        var minutes = seconds / 60;
+        minutes = minutes -1;
+        document.getElementById("minutes").innerHTML = minutes;  
+
+        setInterval(
+            function () {
+                secondsCount--;
+                document.getElementById("seconds").innerHTML = secondsCount;
+
+                document.getElementById("secondsIdle").innerHTML = secondsCount;
+            }, 1000);
+        
+        setInterval(
+            function () {   
+                minutes--;
+                document.getElementById("minutes").innerHTML = minutes;  
+                secondsCount = 60;
+            }, 60000);
+
+        setTimeout(function ()
+        {          
+            $('#modal_Msg_Session').modal('show');
+        }, timeout - 20 * 1000);
+        setTimeout(function () {
+            window.location = "login.aspx";
+        }, timeout);
+    };
+    //Esta funcion dejo de funcionar con bootstrap, el redireccionamiento se hace en code behind
+    function ResetSession() {
+        //Redirect to refresh Session.
+        window.location = window.location.href;
+    }
+</script>
+    <script src="js/js_functions.js" type="text/javascript"></script>
+     
+</head>
+<body>
+ 
+    <form runat="server" >
+   
+        <%-- este link se usa para llamar icons de fontawsome --%>
+        <link href="fontawesome-free-5.15.1-web/css/all.css" rel="stylesheet" />
+        <%-- ************************************************ --%>
+
+        <%-- REFERENCES MUST BE CALL IN THIS ORDER, DO NOT CHANGE --%>
+    <script src="Scripts/jquery-3.3.1.js"></script>                
+    <%--<script src="Scripts/popper.min.js"></script>--%>
+   
+
+
+    <link href="Content/bootstrap-select.min.css" rel="stylesheet" />
+ <link href="Content/bootstrap-select.css" rel="stylesheet" /> 
+ <script src="Scripts/bootstrap-select.min.js"></script>
+<script src="https://getbootstrap.com/docs/4.1/assets/js/vendor/popper.min.js"></script>
+
+   <script src="Scripts/bootstrap.min.js"></script>
+      <asp:ScriptManager runat="server">
+            <Scripts>               
+                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
+                <%--Framework Scripts--%>                
+                <asp:ScriptReference Name="MsAjaxBundle" />
+              <%--  <asp:ScriptReference Name="jquery" />   --%>   
+                <asp:ScriptReference Name="bootstrap" />                
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+                <%--Site Scripts--%>
+            </Scripts>
+        </asp:ScriptManager>
+ 
+
+
+<%--ESTE MODAL ES PARA MANDAR EL MENSAJE DE EXPIRACION DE SESION--%>
+    <div id="modal_Msg_Session" class="modal fade" data-backdrop="static" data-keyboard="false" >
+        <div class="modal-dialog modal-m">            
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title text-primary">
+                        Session Expiring!
+                    </h2>                                            
+                </div>
+                <div class="modal-body">   
+                    <h4 class="text-primary">
+                        Your Session will expire in&nbsp;<span id="seconds"></span>&nbsp;seconds.<br />Do you want to reset?
+                    </h4>
+                    <asp:Label ID="lblMsg" runat="server" Text=""></asp:Label>
+                </div>
+                <div class="modal-footer">     
+                    <asp:Button ID="btnYes" runat="server" Text="Yes" CssClass="yes btn btn-primary" OnClick="btnYes_Click" UseSubmitBehavior="false" />
+                    <asp:Button ID="btnNo" runat="server" Text="No" CssClass="no btn btn-secondary"  />                                            
+                </div>
+            </div>
+        </div>        
+    </div>
+<%-- ESTE H3 ES PARA MANDAR EL CONTEO DE SESION EN SEGUNDOS --%>
+<%--<h3>Session Idle:&nbsp;<span id="secondsIdle"></span>&nbsp;seconds.</h3>--%>
+       
+        <style>
+            .topFixedNavbar
+                {
+                 overflow-y: scroll !important;
+                max-height: 350px !important;
+                }
+        </style>
+        
+<nav class="navbar navbar-collapse fixed-top navbar-dark bg-dark topFixedNavbar">
+        <%--navbar-expand-lg--%>
+  <strong>
+      <a class="navbar-brand text-white">
+        <asp:label id="lblSystem_Title" runat="server"></asp:label>        
+      </a>
+  </strong>
+
+
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+ 
+  <div class="collapse" id="navbarSupportedContent">
+       <%--navbar-collapse --%>
+
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item active">
+        <a id="menu_home" class="nav-link text-white" href="Home">Home <span class="sr-only">(current)</span></a>
+      </li>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-white" href="#" id="menu_catalogs" runat="server" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Catalogues
+        </a>
+        <div class="dropdown-menu " aria-labelledby="navbarDropdown">
+          <a id="menu_catalogs_stores" runat="server" class="dropdown-item" href="Stores" >Stores</a>
+          <a id="menu_catalogs_artist" runat="server" class="dropdown-item" href="Artists" >Artists</a>
+          <a id="menu_catalogs_painting_inventory" runat="server" class="dropdown-item" href="Paintings">Painting inventory</a>          
+          <a id="menu_catalogs_product_category" runat="server" class="dropdown-item" href="ProductCategory">Product Category</a>
+          <a id="menu_catalogs_product_meassures" runat="server" class="dropdown-item" href="ProductMeassures">Product Meassures</a>          
+          <a id="menu_catalogs_products" runat="server" class="dropdown-item" href="CProducts">Products</a>
+          <a id="menu_catalogs_surfaces" runat="server" class="dropdown-item" href="Surfaces">Surfaces</a>
+        </div>
+      </li>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-white" href="#" id="menu_processes_for_artists" runat="server" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Artist
+        </a>
+        <div class="dropdown-menu " aria-labelledby="navbarDropdown">
+            <a id="menu_proccesses_for_artist_capture_classes" runat="server" class="dropdown-item" href="CaptureClasses" >Capture Classes</a>
+            <a id="menu_proccesses_for_artist_capture_bonuses" runat="server" class="dropdown-item" href="Bonus">Capture Bonuses</a>   
+            <a id="menu_searches_artist_record" runat="server" class="dropdown-item" href="ArtistRecord">Artist's record</a> 
+        </div>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-white" href="#" id="menu_processes_filling_system" runat="server" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Filling System
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <a id="menu_processes_for_managers_file_system_review" runat="server" class="dropdown-item" href="ReviewFileSystem">File System review</a>                      
+            <a id="menu_processes_for_managers_file_system_reviewed" runat="server" class="dropdown-item" href="FileSystemReviewed">File System Reviewed</a>   
+            <a id="menu_processes_for_managers_file_system_reminders" runat="server" class="dropdown-item" href="FileSystemReminders">File System Reminders</a>
+            <a id="menu_processes_filesystemremindermanagers" runat="server" class="dropdown-item" href="FSReminderMngr">File System Reminders By Studio</a>
+            <a id="menu_searches_locations_for_paintings" runat="server" class="dropdown-item" href="PaintingLocations" >Locations For Paintings</a>
+        </div>
+      </li>
+
+       <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-white" href="#" id="menu_inventory" runat="server" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Inventory
+        </a>
+        <div class="dropdown-menu " aria-labelledby="navbarDropdown">
+            <a id="menu_processes_for_managers_inventory" runat="server" class="dropdown-item" href="Inventory">Inventory</a>
+            <a id="menu_processes_review_inventory" runat="server" class="dropdown-item" href="ReviewInventory">Review Inventory</a>
+            <a id="menu_current_inventory" runat="server" class="dropdown-item" href="CurrentInventory">Current Inventory</a>   
+            <a id="menu_royalties" runat="server" class="dropdown-item" href="Royalties">Royalties</a>
+        </div>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-white" href="#" id="menu_billNpayment" runat="server" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Bills and Payments
+        </a>
+        <div class="dropdown-menu " aria-labelledby="navbarDropdown">
+            <a id="menu_processes_review_classes" runat="server" class="dropdown-item" href="historypaintingsreview" >Review Classes</a>
+            <a id="menu_processes_review_bonuses" runat="server" class="dropdown-item" href="ReviewBonus">Review Bonuses</a>          
+            <a id="menu_processes_payroll" runat="server" class="dropdown-item" href="Payroll">Payroll</a>
+            <a id="menu_processes_payroll_notifications" runat="server" class="dropdown-item" href="PayrollNotifications">Payroll Notifications</a>   
+            <a id="menu_docs_payroll_history" runat="server" class="dropdown-item" href="HistoryPayroll" >Payroll History</a>
+            <a id="menu_management_payments_parameters" runat="server" class="dropdown-item" href="Payments">Payment Parameters</a>
+            <a id="menu_bills_miles" runat="server" class="dropdown-item" href="MilesReport">Miles Report</a>
+        </div>
+      </li>
+
+       <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-white" href="#" id="menu_Supervision" runat="server" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Supervision
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+          <a id="menu_processes_studio_check_list" runat="server" class="dropdown-item" href="StudioCheckList">Studio Check List</a>
+          <a id="menu_processes_pictures_for_studio_checklist" runat="server" class="dropdown-item" href="UploadPicsCheckList">Pictures for Studio Check List</a>  
+          <a id="menu_msgs_reports" runat="server" class="dropdown-item" href="SendStudioCLReport">Send Studio CheckList Report</a>
+          <a id="menu_management_general_daily_tasks" runat="server" class="dropdown-item" href="GeneralDailyTasks">General Daily Tasks</a> 
+          <a id="menu_processes_for_managers_manager_tasks" runat="server" class="dropdown-item" href="ManagerTasks">Manager Tasks</a>          
+          <a id="menu_processes_review_manager_tasks" runat="server" class="dropdown-item" href="#">Review Manager Tasks</a>
+          <%-- <a id="A8" runat="server" class="dropdown-item" href="#">Artist review checklist</a> --%>
+        </div>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-white" href="#" id="menu_internalCommunication" runat="server" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Internal Communication
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+          <a id="menu_msgs_send_mails" runat="server" class="dropdown-item" href="mails" >Team Members Emails</a>
+          <a id="menu_msgs_sent_employee_mails" runat="server" class="dropdown-item" href="SentMails">Sent Team Members Emails</a> 
+          <a id="menu_searches_roster" runat="server" class="dropdown-item" href="Roster">Roster</a>
+          <a id="menu_msgs_messages" runat="server" class="dropdown-item" href="Msgs">Team Members Messages</a>
+        </div>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-white" href="#" id="menu_customerCommunication" runat="server" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Customer Communication
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <a id="menu_msgs_create_customer_template_mails" runat="server" class="dropdown-item" href="CreateClientMailTemplates">Create Customer Template Emails</a>
+            <a id="menu_msgs_modify_customer_template_mails" runat="server" class="dropdown-item" href="ClientMailTemplates">Modify Customer Template Emails</a>          
+            <a id="menu_msgs_customer_mails" runat="server" class="dropdown-item" href="ClientMail">Customer Emails</a>
+            <a id="menu_msgs_sent_customer_mails" runat="server" class="dropdown-item" href="CustomerMailsSent">Sent Customer Emails</a>                           
+        </div>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-white" href="#" id="menu_PP" runat="server" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Private Party Info
+        </a>
+        <div class="dropdown-menu " aria-labelledby="navbarDropdown">
+            <a id="menu_private_party_forms_insite" runat="server" class="dropdown-item" href="PP" >In-Site/Off-Site Form</a>                   
+            <a id="menu_processes_for_managers_private_party_review" runat="server" class="dropdown-item" href="PrivatePartyRV" >Private Party Review</a> 
+            <a id="menu_docs_offsite_docs" runat="server" class="dropdown-item" href="OffsiteDocs">Off-Site Docs</a> 
+        </div>
+      </li>
+       <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-white" href="#" id="menu_Admin" runat="server" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Admin
+        </a>
+        <div class="dropdown-menu " aria-labelledby="navbarDropdown">
+          <a id="menu_management_create_users" runat="server" class="dropdown-item" href="Users" >Create Users</a>
+          <a id="menu_management_profiles" runat="server" class="dropdown-item" href="Profiles">Profiles</a>          
+          <a id="menu_management_permissions_by_profile" runat="server" class="dropdown-item" href="Permissions">Permissions by profile</a>
+          <a id="menu_management_access_by_users" runat="server" class="dropdown-item" href="Access">Access by Users</a>          
+          <a id="menu_management_general_parameters" runat="server" class="dropdown-item" href="GeneralParameters">General Parameters</a>
+        </div>
+      </li>
+
+       <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-white" href="#" id="menu_my_account" runat="server" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          My Account
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+          <a id="menu_my_account_personal_data" runat="server" class="dropdown-item" href="account">Personal Data</a>
+          <a id="menu_my_account_door_code" runat="server" class="dropdown-item" href="CodeDoor">Door Code</a>          
+          <a id="menu_my_account_change_password" runat="server" class="dropdown-item" href="Password">Change Password</a>
+          <a id="menu_my_account_log_out" runat="server" class="dropdown-item" href="LogOut">Log Out</a>                    
+        </div>
+      </li>
+      <li class="nav-item ">
+          <a class="nav-link"><h6><asp:label id="lblLogin" runat="server" class="text-white"></asp:label></h6></a>
+      </li>
+     
+
+    </ul>
+ <%--   <form class="form-inline my-2 my-lg-0">
+      <input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search">
+      <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+    </form>--%>
+  </div>
+</nav>
+
+
+        <div class="container-fluid" > 
+            <div class="row">
+                <div class="col-md-1" ></div>
+                <div class="col-md-10" ">                       
+                    <hr />
+                    <div class="contanier-fluid">
+                            <h4><strong><asp:Label CssClass="text-primary" runat="server" Text="" ID="lblPageTitle"></asp:Label></strong></h4>
+                    </div>
+                    <hr />
+
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server">
+
+                    </asp:ContentPlaceHolder>
+
+                   
+                </div>
+                <div class="col-md-1" ></div>
+            </div>
+            
+                   
+        </div>
+
+          <br /><br /><br /><br /><br /><br />
+
+                         
+               
+
+        <div class="navbar fixed-bottom  bg-dark">
+             <ul class="nav navbar-nav flex-fill justify-content-center">
+                 <li class="nav-item ">
+                     <div class="row">
+                         <div class="col-lg-4">
+                             <small style="color: white;">Session Idle:&nbsp;<span id="minutes"></span>&nbsp;minutes and <span id="secondsIdle"></span>&nbsp;seconds.</small>
+                         </div>
+                         <div class="col-lg-4">
+                         <div id="siteseal" class="text-center  small">
+                             <script type="text/javascript" src="https://seal.godaddy.com/getSeal?sealID=PEniBTKN3nMZusYDYLfImLYkhqF2zV78xu0fTsSO41qNmK1Unxvl"></script>
+                         </div> 
+                         <div class="col-lg-4">
+                         </div>
+                         </div>
+                    </div>
+                </li>
+             </ul>
+         </div>
+            
+        </form>
+</body>
+</html>
+
